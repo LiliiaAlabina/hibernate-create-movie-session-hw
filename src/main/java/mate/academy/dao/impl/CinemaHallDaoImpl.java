@@ -12,10 +12,8 @@ import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 
 @Dao
-public class CinemaHallDaoImpl extends AbstractDao implements CinemaHallDao {
-    public CinemaHallDaoImpl(SessionFactory sessionFactory) {
-        super(sessionFactory);
-    }
+public class CinemaHallDaoImpl implements CinemaHallDao {
+    private final SessionFactory sessionFactory = HibernateUtil.getSessionFactory();
 
     @Override
     public CinemaHall add(CinemaHall cinemaHall) {
@@ -51,7 +49,7 @@ public class CinemaHallDaoImpl extends AbstractDao implements CinemaHallDao {
     @Override
     public List<CinemaHall> getAll() {
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
-            return session.createQuery("FROM Movie", CinemaHall.class)
+            return session.createQuery("FROM CinemaHall", CinemaHall.class)
                     .getResultList();
         } catch (Exception e) {
             throw new DataProcessingException("Can't get cinema halls ", e);

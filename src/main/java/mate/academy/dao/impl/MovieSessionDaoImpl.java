@@ -14,10 +14,8 @@ import org.hibernate.Transaction;
 import org.hibernate.query.Query;
 
 @Dao
-public class MovieSessionDaoImpl extends AbstractDao implements MovieSessionDao {
-    public MovieSessionDaoImpl(SessionFactory sessionFactory) {
-        super(sessionFactory);
-    }
+public class MovieSessionDaoImpl implements MovieSessionDao {
+    private final SessionFactory sessionFactory = HibernateUtil.getSessionFactory();
 
     @Override
     public MovieSession add(MovieSession movieSession) {
@@ -60,7 +58,7 @@ public class MovieSessionDaoImpl extends AbstractDao implements MovieSessionDao 
                             MovieSession.class);
             fromMovieSessionMWhere.setParameter("start", date.atStartOfDay());
             fromMovieSessionMWhere.setParameter("end", date.plusDays(1).atStartOfDay());
-            fromMovieSessionMWhere.setParameter("associationId", movieId);
+            fromMovieSessionMWhere.setParameter("movieId", movieId);
             return fromMovieSessionMWhere.getResultList();
         } catch (Exception e) {
             throw new DataProcessingException("Can't get movie session on day " + date, e);

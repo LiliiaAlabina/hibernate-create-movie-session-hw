@@ -12,10 +12,8 @@ import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 
 @Dao
-public class MovieDaoImpl extends AbstractDao implements MovieDao {
-    public MovieDaoImpl(SessionFactory sessionFactory) {
-        super(sessionFactory);
-    }
+public class MovieDaoImpl implements MovieDao {
+    private final SessionFactory sessionFactory = HibernateUtil.getSessionFactory();
 
     @Override
     public Movie add(Movie movie) {
